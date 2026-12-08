@@ -37,4 +37,5 @@ The branch against itself (`-Base HEAD`), the noise:
 ## Why these values
 
 - With no difference between the sides a pair favors either one evenly, and 8 or more of 10 then happens about once in 18 runs (56 of 1,024). Asking for D of 2.0 as well, ten times what the same code measured, makes a kept round that is only noise rarer still. One noise run is a thin base for the 2.0: it is an accepted limit, and a round that passes narrowly (D under 2.5, or exactly 8 pairs) is measured a second time and kept only if that run passes too. A round that fails its first run is not measured again.
+- The rule errs toward throwing gains away: with pairs as far apart as the noise run's, a real gain of 3 points reaches 8 of 10 pairs in a minority of runs, so in practice a round needs nearer 5 points to be kept.
 - A gain smaller than 2 points of a core in headless Edge cannot be told from noise with this harness in a 5-round run, so the climb does not chase it.
