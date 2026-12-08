@@ -27,7 +27,7 @@ The GPU medians of the two `work` pages against the two `base` pages are reporte
 
 Inside a round the script always measures base before work. The same code measured D 0.2 in that order, so the order is not corrected for.
 
-A run counts only when its still page (`rainbow-work-bars-still.html`) has a median under 15% and all four pulsing pages, `base` and `work`, over 20%: a browser that stopped animating measures every page as still. The default band's run (`checks.md`) counts by the same rule on `band-work-dots-still.html` and its two `work` pages. A run that does not count is run once more; if that one does not count either, the round ends as reverted.
+A run counts only when its still page (`rainbow-work-bars-still.html`) has a median under 15% and all four pulsing pages, `base` and `work`, over 20%: a browser that stopped animating measures every page as still. The default band's run (`checks.md`) is lighter, about 20% a pulsing page on the baseline, so it counts when each of its four pulsing pages has a median of at least twice that of `band-work-dots-still.html`. A run that does not count is run once more; if that one does not count either, the round ends as reverted.
 
 The headless number is a guide to the app's cost, not the cost itself (`docs/development.md`, Benchmarking). The app cannot be measured from inside a session, since the session's own work counts; the developer runs the one in-app comparison after the climb (below).
 
