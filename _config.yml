@@ -45,3 +45,4 @@ exclude:
   - design/readme/rows.mjs
   - design/readme/terminal-rows.json
   - docs/hillclimb/
+  - docs/backlog/
