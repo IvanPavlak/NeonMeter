@@ -441,6 +441,8 @@ export function near(actual: number | undefined, expected: number, digits = 2, m
  */
 export async function isEngineRow(ui: Drawing): Promise<boolean> {
   if ((await ui.find({ type: 'Text', text: 'engine row' })) === undefined) return false
-  const band = (await ui.find({ type: 'Box', key: 'band' })) ?? (await ui.find({ type: 'Client', key: 'band' }))
-  return band === undefined
+  if ((await ui.find({ type: 'Box', key: 'band' })) !== undefined) return false
+  // The terminal's Client is keyed `band`, or `band-<session id>` in a session that has an id.
+  const clients = await ui.findAll({ type: 'Client' })
+  return !clients.some(c => typeof c.key === 'string' && (c.key === 'band' || c.key.startsWith('band-')))
 }
