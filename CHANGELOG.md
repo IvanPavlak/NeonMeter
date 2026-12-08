@@ -6,6 +6,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+### Fixed
+
+- The tests pass on Claude Code 2.1.330, which CI now installs: they follow the rows above the prompt stacking (2.1.323) and the band's `isCollapsed` prop (2.1.321). The band itself draws as before and still needs 2.1.286 or newer.
+
 ## [1.10.1] - 2026-12-08
 
 ### Added

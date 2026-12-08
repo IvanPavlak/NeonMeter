@@ -192,6 +192,8 @@ export function bandProps(bodyColumns: number, hasSurvey = false, isWorking = fa
     component: 'AbovePrompt',
     props: {
       hasSurvey,
+      // The person has not collapsed the band (a prop from Claude Code 2.1.321 on).
+      isCollapsed: false,
       isWorking,
       maxRows: 4,
       bodyColumns,
@@ -250,14 +252,32 @@ function textOfTree(node: unknown): string {
   return (n.children ?? []).map(textOfTree).join('')
 }
 
+/** The node of the tree whose `key` is `key`, depth first; undefined when there is none. */
+function nodeOf(node: unknown, key: string): unknown {
+  if (!node || typeof node !== 'object') return undefined
+  const n = node as Exclude<Node, string>
+  if (n.props?.key === key) return node
+  for (const child of n.children ?? []) {
+    const found = nodeOf(child, key)
+    if (found !== undefined) return found
+  }
+  return undefined
+}
+
 /**
  * The row's characters: on the terminal as the Client drew them; on the
  * desktop the hooks module's own tree, a drawing (bar or percent) standing
  * for its `alt` text.
+ *
+ * The desktop row is read from the band's own box. From Claude Code 2.1.323
+ * every mod that draws above the prompt has a row of its own and the rows
+ * stack, so the whole drawing holds what is beneath the band too (here the
+ * engine's stand-in row); before, the band's tree was the whole drawing.
  */
 export async function rowOf(ui: Drawing): Promise<string> {
   if (ui.surface === 'terminal') return (await linesOf(ui)).row
-  return textOfTree(await ui.drawn())
+  const drawn = await ui.drawn()
+  return textOfTree(nodeOf(drawn, 'band') ?? drawn)
 }
 
 /**
@@ -412,7 +432,17 @@ export function near(actual: number | undefined, expected: number, digits = 2, m
   expect(Math.abs(actual! - expected), `${message ? message + ': ' : ''}${actual} is near ${expected}`).toBeLessThan(0.5 * 10 ** -digits)
 }
 
-/** True when the engine's own row is what the drawing shows: the plugin yielded. */
+/**
+ * True when the engine's own row is what the drawing shows: the plugin
+ * yielded, so the row is there and the band is not. From Claude Code 2.1.323
+ * the engine's row is drawn beneath the band too, so the row alone says
+ * nothing; the band is the desktop's box or the terminal's Client, both keyed
+ * `band`.
+ */
 export async function isEngineRow(ui: Drawing): Promise<boolean> {
-  return (await ui.find({ type: 'Text', text: 'engine row' })) !== undefined
+  if ((await ui.find({ type: 'Text', text: 'engine row' })) === undefined) return false
+  if ((await ui.find({ type: 'Box', key: 'band' })) !== undefined) return false
+  // The terminal's Client is keyed `band`, or `band-<session id>` in a session that has an id.
+  const clients = await ui.findAll({ type: 'Client' })
+  return !clients.some(c => typeof c.key === 'string' && (c.key === 'band' || c.key.startsWith('band-')))
 }
