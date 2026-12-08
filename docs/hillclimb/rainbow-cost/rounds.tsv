@@ -1,0 +1,2 @@
+round	ts	change	finding	checks	scores	decision	commit	evidence
+0	2026-12-08	baseline: the branch as it stands against 1.10.0	one layer a halo (b6a13bf)	manifests ok; pictures current; tests: the baseline's ten; look max 2; default band D -1.9 (4 of 10) in 5 rounds, 1.8 (11 of 20) in 10	D 5.5, 8 of 10; GPU bars 9.0 to 7.6, dots 8.2 to 7.2	baseline	2038311	thresholds.md; run-state hillclimb/rainbow-cost/baseline-*.txt

@@ -3,7 +3,7 @@ import { describe, expect, test } from 'claude-code/testing'
 import type { BandInput } from '../hooks/builder'
 import { band, flexRow, rainbowOf, textOf as textOfSpans, THEMES } from '../hooks/builder'
 import type { DesktopOptions, Rainbow } from '../hooks/drawings'
-import { buttonSvg, contextRowSvg, dotBarSvg, frameCapSvg, frameEdgesSvg, outlineCapSvg, outlineEdgesSvg, OUTLINE_INSET, OUTLINE_RADIUS, outlineRingSvg, pctSvg, RAINBOW_PERIOD, smoothBarSvg } from '../hooks/drawings'
+import { buttonSvg, contextRowSvg, dotBarSvg, frameCapSvg, frameEdgesSvg, GLOW, outlineCapSvg, outlineEdgesSvg, OUTLINE_INSET, OUTLINE_RADIUS, outlineRingSvg, pctSvg, RAINBOW_PERIOD, smoothBarSvg } from '../hooks/drawings'
 import { mix } from '../hooks/color'
 import { fadedOptions } from '../hooks/desktop'
 import { parseOptions } from '../hooks/register'
@@ -210,8 +210,10 @@ describe('desktop', () => {
     const edges = frameEdgesSvg(frame, with_('circle'))
     expect(edges).toContain('type="translate" from="0 0" to="100 0" dur="800ms" repeatCount="indefinite"')
     expect(edges).toContain('type="translate" from="0 0" to="-100 0" dur="800ms" repeatCount="indefinite"')
-    // The halo still breathes.
-    expect(edges).toContain('attributeName="opacity"')
+    // The halo still breathes: its opacity is the last step of its filter, from rest to peak and back, so the halo is one layer.
+    const alpha = (a: number) => `1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 0 0 0 ${a} 0`
+    expect(edges).toContain(`<feColorMatrix type="matrix" values="${alpha(GLOW.restHalo)}"><animate attributeName="values" values="${alpha(GLOW.restHalo)};${alpha(GLOW.peakHalo)};${alpha(GLOW.restHalo)}"`)
+    expect(edges).not.toContain(' opacity="')
     const loop = [...COLORS, COLORS[0]]
     for (const cap of [frameCapSvg('right', frame, with_('circle')), outlineCapSvg('left', frame, 60, with_('circle'))]) {
       expect(cap).toContain('stroke="url(#rbc)"')

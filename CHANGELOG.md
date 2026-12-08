@@ -6,6 +6,18 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+## [1.10.1] - 2026-12-08
+
+### Added
+
+- `scripts/benchmarking/paired.mjs` reads what `headless.ps1` printed and compares the two versions inside each round, where both saw the same machine: the median of base minus work and how many rounds favor the working tree. The same code measured up to 5 points of a core apart in its medians over five rounds, and 0.2 this way.
+- `docs/hillclimb/rainbow-cost/`: the protocol for lowering the rainbow preset's cost further in measured rounds (what may change, the checks, the thresholds and where they come from), with the baseline it starts from. No round has run yet.
+
+### Changed
+
+- The desktop pulse costs less in the same look: a halo's opacity is now the last step of its blur's filter, not an `opacity` on the blurred element, so the app draws each halo in one layer where it drew two, one render pass less a halo on every frame. Under `preset: rainbow`, the heaviest band (27 halos), headless Microsoft Edge measured 36.0% of a core against 39.0% and 6.9% GPU against 8.9% with bars, 38.3% against 42.2% and 6.9% against 8.8% with dots. Those are each version's median over five rounds, which the machine's own load moves by more than the saving; compared round by round in a second run, the new drawings cost 5.5 points of a core less (in 8 of 10 pairs), where the same drawings against themselves measured 0.2. In the desktop app the GPU fell from about 3.3% to 2.8%; its CPU, three quarters of it the app's own renderer, did not measurably change. No pixel differs by more than 2 of 255 in the frames the benchmark compares, the range colors' drawings and the running rainbow's, at rest or in the pulse. See [Resource use](docs/resource-use.md).
+- `scripts/benchmarking/headless.ps1 -Rainbow` measures the band under `preset: rainbow`, and the frame comparison covers the rainbow's drawings.
+
 ## [1.10.0] - 2026-11-26
 
 ### Added
@@ -241,7 +253,8 @@ The first release.
 - The approved design canvas under `design/`, matching the shipped defaults, with a playground, the palette and every state on both themes.
 - Tests against the engine's own test kit, including all fifty golden rows of the design specification, and a CI workflow that validates and tests on every push against a pinned Claude Code release.
 
-[Unreleased]: https://github.com/IvanPavlak/NeonMeter/compare/v1.10.0...HEAD
+[Unreleased]: https://github.com/IvanPavlak/NeonMeter/compare/v1.10.1...HEAD
+[1.10.1]: https://github.com/IvanPavlak/NeonMeter/compare/v1.10.0...v1.10.1
 [1.10.0]: https://github.com/IvanPavlak/NeonMeter/compare/v1.9.0...v1.10.0
 [1.9.0]: https://github.com/IvanPavlak/NeonMeter/compare/v1.8.0...v1.9.0
 [1.8.0]: https://github.com/IvanPavlak/NeonMeter/compare/v1.7.1...v1.8.0

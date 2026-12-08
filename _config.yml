@@ -44,3 +44,4 @@ exclude:
   - design/readme/options.mjs
   - design/readme/rows.mjs
   - design/readme/terminal-rows.json
+  - docs/hillclimb/
